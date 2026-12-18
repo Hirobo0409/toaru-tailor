@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{page_title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{canonical}}">
+<meta property="og:title" content="{{page_title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="{{og_type}}">
+<meta property="og:url" content="{{canonical}}">
+<meta property="og:site_name" content="{{site_title}}">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="{{site_title}}" href="{{base}}/feed.xml">
+<link rel="stylesheet" href="{{base}}/assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="{{base}}/">{{site_title}}</a>
+  <p class="site-subtitle">{{site_subtitle}}</p>
+</header>
+<main class="content">
+{{body}}
+</main>
+<footer class="site-footer">
+  <nav>
+    <a href="{{base}}/">記事一覧</a>
+    <a href="{{base}}/about/">運営者について</a>
+    <a href="{{base}}/policy/">広告とプライバシーについて</a>
+  </nav>
+  <p>当サイトは楽天アフィリエイトに参加しています。</p>
+  <p>&copy; {{year}} {{site_title}}</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "title": "とあるテーラーの独り言",
+  "subtitle": "メンズの服・靴・手入れ用品の選び方",
+  "author": "とあるテーラー",
+  "base_url": "https://hirobo0409.github.io/toaru-tailor",
+  "base_path": "/toaru-tailor",
+  "timezone_offset_hours": 9,
+  "min_article_chars": 1500,
+  "pr_disclosure": "この記事には楽天アフィリエイトのリンクを含みます。リンクから商品が購入されると、運営者に紹介料が入ることがあります。"
+}

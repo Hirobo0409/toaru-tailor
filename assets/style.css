@@ -1,0 +1,41 @@
+:root {
+  --ink: #222;
+  --muted: #666;
+  --line: #ddd;
+  --paper: #fbfaf7;
+  --accent: #5b4636;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", "Noto Serif JP", serif;
+  line-height: 1.9;
+  font-size: 17px;
+}
+a { color: var(--accent); }
+.site-header, .content, .site-footer { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+.site-header { padding-top: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.site-title { font-size: 26px; text-decoration: none; color: var(--ink); letter-spacing: 0.05em; }
+.site-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.content { padding-top: 24px; padding-bottom: 48px; }
+h1 { font-size: 26px; line-height: 1.5; margin: 8px 0 12px; }
+h2 { font-size: 21px; margin-top: 40px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.pr-label { display: inline-block; border: 1px solid var(--muted); color: var(--muted); font-size: 12px; padding: 0 6px; margin-right: 6px; vertical-align: middle; font-family: sans-serif; }
+.pr-notice { background: #f1ede6; border-left: 4px solid var(--accent); padding: 10px 14px; font-size: 14px; margin: 16px 0 24px; }
+.meta { color: var(--muted); font-size: 14px; }
+.byline { margin-top: 40px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-style: italic; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-family: sans-serif; }
+th, td { border: 1px solid var(--line); padding: 8px; vertical-align: top; text-align: left; }
+th { background: #f1ede6; }
+td img { width: 96px; height: auto; display: block; }
+.btn { display: inline-block; background: var(--accent); color: #fff; padding: 4px 10px; border-radius: 4px; text-decoration: none; white-space: nowrap; }
+.checked-on { color: var(--muted); font-size: 13px; }
+.article-list { list-style: none; padding: 0; }
+.article-list li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.article-list a { font-size: 19px; text-decoration: none; }
+.article-list p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.site-footer { border-top: 1px solid var(--line); padding-top: 16px; padding-bottom: 32px; color: var(--muted); font-size: 13px; }
+.site-footer nav a { margin-right: 16px; }
