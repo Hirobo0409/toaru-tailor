@@ -1,3 +1,4 @@
 _site/
-_data/
+_data/*
+!_data/products/
 __pycache__/
