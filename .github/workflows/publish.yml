@@ -41,8 +41,6 @@ jobs:
       - name: 公開前チェック（外れたらここで止まり、公開しない）
         run: python scripts/check.py --links
       - uses: actions/configure-pages@v6
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
