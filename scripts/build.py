@@ -102,7 +102,14 @@ def products_html(slug: str) -> str:
     )
 
 
-def page(cfg: dict, template: str, *, title: str, description: str, path: str, body: str, og_type="article") -> str:
+def og_image_url(cfg: dict, slug: str | None = None) -> str:
+    name = "default.png"
+    if slug and (ROOT / "assets" / "ogp" / f"{slug}.png").exists():
+        name = f"{slug}.png"
+    return f'{cfg["base_url"]}/assets/ogp/{name}'
+
+
+def page(cfg: dict, template: str, *, title: str, description: str, path: str, body: str, og_type="article", og_image: str | None = None) -> str:
     base = cfg["base_path"]
     full_title = title if title == cfg["title"] else f'{title}｜{cfg["title"]}'
     values = {
@@ -110,6 +117,7 @@ def page(cfg: dict, template: str, *, title: str, description: str, path: str, b
         "description": html.escape(description),
         "canonical": cfg["base_url"] + path,
         "og_type": og_type,
+        "og_image": og_image or og_image_url(cfg),
         "site_title": html.escape(cfg["title"]),
         "site_subtitle": html.escape(cfg["subtitle"]),
         "base": base,
@@ -161,7 +169,10 @@ def main() -> int:
         path = f"/articles/{slug}/"
         write(
             OUT / "articles" / slug / "index.html",
-            page(cfg, template, title=f"【PR】{title}", description=meta.get("description", ""), path=path, body=article_html),
+            page(
+                cfg, template, title=f"【PR】{title}", description=meta.get("description", ""), path=path, body=article_html,
+                og_image=og_image_url(cfg, slug),
+            ),
         )
         articles.append({"title": title, "date": date, "path": path, "description": meta.get("description", "")})
         print(f"記事: {md.name}")
