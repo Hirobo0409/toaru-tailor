@@ -49,6 +49,14 @@ CARDS = [
         "footer": "メンズの服・靴・手入れ用品の選び方",
         "title_size": 40,
     },
+    {
+        "name": "clothes-brush.png",
+        "kicker": "服の手入れ",
+        "title_lines": ["テーラーが教える、", "スーツ用洋服ブラシの", "選び方"],
+        "subtitle": "とあるテーラーの独り言",
+        "footer": "メンズの服・靴・手入れ用品の選び方",
+        "title_size": 40,
+    },
 ]
 
 
