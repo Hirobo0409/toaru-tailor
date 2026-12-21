@@ -72,7 +72,11 @@ def products_html(slug: str) -> str:
         img = it.get("image") or ""
         img_html = f'<img src="{html.escape(img)}" alt="" loading="lazy">' if img else ""
         name = html.escape(it["name"])
-        price = f'{int(it["price"]):,}円'
+        # 手で集めた商品は、何の値段かを書いた price_label を優先する（例：1本 748円）
+        if it.get("price_label"):
+            price = html.escape(it["price_label"])
+        else:
+            price = f'{int(it["price"]):,}円'
         if it.get("review_count"):
             review = f'{float(it["review_average"]):.2f}（{int(it["review_count"]):,}件）'
         else:
