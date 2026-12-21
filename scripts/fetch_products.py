@@ -12,6 +12,10 @@
   rakuten_min_price: 下限の価格（円）
   rakuten_max_price: 上限の価格（円）
   rakuten_hits:      表に出す数（既定 3）
+  rakuten_item_codes: 表に出す商品を固定するときの商品コード（店:商品 をカンマ区切り）。
+                      本文で商品名を挙げる記事は必ず固定する。毎朝の取り直しで別の商品に
+                      入れ替わり、本文と表が食い違うのを防ぐため。固定した商品が1つでも
+                      取れない（売り切れ・削除）ときは、前の表をそのまま残して知らせる。
 """
 from __future__ import annotations
 
@@ -48,6 +52,43 @@ def search(params: dict, access_key: str) -> dict:
     raise RuntimeError("楽天APIが混み合っていて応答しませんでした")
 
 
+def normalize(it: dict) -> dict:
+    images = it.get("mediumImageUrls") or []
+    image = images[0] if images else ""
+    if isinstance(image, dict):
+        image = image.get("imageUrl", "")
+    return {
+        "name": it["itemName"][:80],
+        "price": int(it["itemPrice"]),
+        "review_average": float(it.get("reviewAverage", 0)),
+        "review_count": int(it.get("reviewCount", 0)),
+        "shop": it.get("shopName", ""),
+        "url": it.get("affiliateUrl") or "",
+        "image": image,
+        "item_code": it.get("itemCode", ""),
+    }
+
+
+def raw_items(data: dict) -> list[dict]:
+    raw = data.get("Items") or data.get("items") or []
+    return [r.get("Item", r.get("item", r)) if isinstance(r, dict) else r for r in raw]
+
+
+def fetch_pinned(codes: list[str], base: dict, access_key: str) -> list[dict] | None:
+    """固定した商品を商品コードで1つずつ取る。1つでも取れなければ None。"""
+    out = []
+    for code in codes:
+        params = {k: v for k, v in base.items() if k in ("applicationId", "affiliateId", "formatVersion")}
+        params["itemCode"] = code
+        found = [r for r in raw_items(search(params, access_key)) if r.get("itemCode") == code]
+        if not found or str(found[0].get("availability", 1)) != "1" or not found[0].get("affiliateUrl"):
+            print(f"  固定した商品が取れません（売り切れ・削除の可能性）: {code}")
+            return None
+        out.append(normalize(found[0]))
+        time.sleep(1.2)
+    return out
+
+
 def pick(items: list[dict], hits: int) -> list[dict]:
     chosen, shops = [], set()
     for it in items:
@@ -57,25 +98,9 @@ def pick(items: list[dict], hits: int) -> list[dict]:
             continue
         if it.get("shopCode") in shops:  # 同じ店の商品ばかりにしない
             continue
-        url = it.get("affiliateUrl") or ""
-        if not url:
+        if not it.get("affiliateUrl"):
             continue
-        images = it.get("mediumImageUrls") or []
-        image = images[0] if images else ""
-        if isinstance(image, dict):
-            image = image.get("imageUrl", "")
-        chosen.append(
-            {
-                "name": it["itemName"][:80],
-                "price": int(it["itemPrice"]),
-                "review_average": float(it.get("reviewAverage", 0)),
-                "review_count": int(it.get("reviewCount", 0)),
-                "shop": it.get("shopName", ""),
-                "url": url,
-                "image": image,
-                "item_code": it.get("itemCode", ""),
-            }
-        )
+        chosen.append(normalize(it))
         shops.add(it.get("shopCode"))
         if len(chosen) >= hits:
             break
@@ -114,15 +139,20 @@ def main() -> int:
             params["minPrice"] = int(meta["rakuten_min_price"])
         if meta.get("rakuten_max_price"):
             params["maxPrice"] = int(meta["rakuten_max_price"])
+        codes = [c.strip() for c in meta.get("rakuten_item_codes", "").split(",") if c.strip()]
         try:
-            data = search(params, access_key)
+            if codes:
+                items = fetch_pinned(codes, params, access_key)
+                if items is None:
+                    print(f"{md.name}: 前の表を残します。商品を選び直して本文も直してください。")
+                    failures += 1
+                    continue
+            else:
+                items = pick(raw_items(search(params, access_key)), hits)
         except RuntimeError as e:
             print(f"{md.name}: {e}")
             failures += 1
             continue
-        raw = data.get("Items") or data.get("items") or []
-        raw = [r.get("Item", r.get("item", r)) if isinstance(r, dict) else r for r in raw]
-        items = pick(raw, hits)
         out = {"checked_on": today.isoformat(), "keyword": keyword, "items": items}
         (PRODUCTS_DIR / f"{meta['slug']}.json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"{md.name}: {len(items)} 件")
