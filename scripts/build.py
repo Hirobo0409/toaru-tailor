@@ -47,7 +47,7 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
 def render_markdown(text: str, base_path: str) -> str:
     out = markdown.markdown(text, extensions=["tables", "sane_lists"])
     # サイト内リンク（/ で始まるもの）に公開先のパスを付ける
-    out = re.sub(r'href="/(?!/)', f'href="{base_path}/', out)
+    out = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{base_path}/', out)
     out = out.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     return out
 

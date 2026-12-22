@@ -53,6 +53,9 @@ rakuten_item_codes: style-equal:tm-chief-linen, grancreer:c-all, kobe-px:pc-009
 4. 下の辺を上へ折り上げ、ポケットの深さに合う高さにします。
 5. 折り山（輪になっている辺）を上にして挿し、ポケットの口から1cmほど、まっすぐ見えるように整えます。
 
+
+<figure class="fig"><img src="/assets/figures/pocket-chief-tv-fold.svg" alt="TVフォールドの折り方の5つの手順" loading="lazy"><figcaption>TVフォールドの折り方。最後は輪になった辺を上にして挿します</figcaption></figure>
+
 三角に折る挿し方（スリーピークスなど）とは違い、上の辺が一直線になるのがTVフォールドです。仕事の場でも落ち着いた印象になります。折り重ねた布が厚くなりすぎるときは、3の折り込みを浅くして調整すると、すっきり入ります。
 
 **パフ（ふくらませて挿す）**
