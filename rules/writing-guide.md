@@ -24,6 +24,11 @@
 7. よくある失敗
 8. まとめ
 
+## 図と画像
+- 記事ごとに、手順や選び方の図を1枚以上入れる。図は scripts/make_figures.py で自作する（他人の写真やイラストは使わない）。
+- 本文には `<figure class="fig"><img src="/assets/figures/名前.svg" alt="図の説明" loading="lazy"><figcaption>ひとこと</figcaption></figure>` の形で入れる。
+- 商品画像は、楽天の販売ページかAPIが出す画像を、比較表の中でだけ、加工せずに使う。
+
 ## 長さ
 - 本文 1,500 文字以上（自動チェックで止まる）。薄い記事を量産しない。
 
