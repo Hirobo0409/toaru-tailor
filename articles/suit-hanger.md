@@ -37,6 +37,8 @@ rakuten_item_codes: nakatahanger:080703, tamatoshi:4043100, lifemate:flc-43
 
 ## サイズや形の合わせ方
 
+<figure class="fig"><img src="/assets/figures/suit-hanger-width.svg" alt="ハンガーの幅が合っている場合、広すぎる場合、狭すぎる場合の図" loading="lazy"><figcaption>ハンガーの先は、肩の縫い目より少し内側に収まるのが目安です</figcaption></figure>
+
 上着を掛けたら、次の3つを見てください。
 
 - **肩先に出っ張りがないか：** ハンガーの先が袖の中に入り込み、肩先が角ばって見えるなら、幅が広すぎます。
