@@ -47,6 +47,8 @@ rakuten_item_codes: honkeya:151000018-10-018, primeavenue:873721, tsuruyaism:900
 
 ## 使い方：汚れを落としてから、薄く塗る
 
+<figure class="fig"><img src="/assets/figures/shoe-cream-steps.svg" alt="靴クリームの塗り方の6つの手順の図" loading="lazy"><figcaption>靴クリームの手順。汚れを落としてから、薄く塗って、ブラシと布で仕上げます</figcaption></figure>
+
 1. 靴ひもを外し、シューツリーを入れて革を張らせます。シワが伸びていると、クリームが均一に入ります。
 2. 馬毛のブラシで、全体のほこりを払います。縫い目やコバ（靴底のふち）も丁寧に。
 3. 古いクリームが重なっているときは、汚れ落とし（リムーバー）を布に取って拭き取ります。
