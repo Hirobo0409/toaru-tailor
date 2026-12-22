@@ -67,6 +67,8 @@ rakuten_item_codes: kurazo:artblash12, randd-shoecare:7077, oxford-time:10001183
 
 ## 使い方：帰宅したら、上から下へ
 
+<figure class="fig"><img src="/assets/figures/clothes-brush-order.svg" alt="洋服ブラシをかける順番と、馬毛と豚毛の毛の違いの図" loading="lazy"><figcaption>肩から順に、上から下へ。毛の違いで当たり方が変わります</figcaption></figure>
+
 1. 上着を肩の合うハンガーに掛けるか、平らな場所に置きます。着たまま強くこすると、型が崩れやすくなります。
 2. まず肩、次に襟、袖、身頃、背中の順に、毛並みに沿って上から下へ払います。ポケットの縁やベント（背中の切れ込み）にも、軽くブラシを当てます。
 3. 力は、毛先が生地に触れる程度にします。同じ場所を何度も往復すると、かえって毛羽立ちます。
