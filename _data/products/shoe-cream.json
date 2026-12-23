@@ -1,0 +1,40 @@
+{
+  "checked_on": "2026-12-23",
+  "keyword": "靴クリーム 乳化性 油性",
+  "items": [
+    {
+      "name": "SHOECREAM（シュークリームジャー）50ml M.MOWBRAY（エム.モゥブレィ）",
+      "price": 1210,
+      "review_average": 4.59,
+      "review_count": 73,
+      "shop": "本家屋",
+      "url": "https://hb.afl.rakuten.co.jp/ichiba/5b5788a0.9630a00a.5b5788a1.2fcbf281/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fhonkeya%2F151000018-10-018%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/honkeya/cabinet/c01/151/02/000018.jpg?_ex=240x240",
+      "item_code": "honkeya:151000018-10-018",
+      "price_label": "50ml 1,210円＋送料586円（3,300円以上で送料無料）"
+    },
+    {
+      "name": "サフィール ビーズワックス ファインクリーム（乳化性クリーム）",
+      "price": 1430,
+      "review_average": 4.49,
+      "review_count": 113,
+      "shop": "SAPHIR公式 靴磨きの Prime Avenue",
+      "url": "https://hb.afl.rakuten.co.jp/ichiba/5b2c4dc7.da65f87d.5b2c4dc8.10135d98/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Fprimeavenue%2F873721%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/primeavenue/cabinet/saphir/imgrc0308284984.jpg?_ex=240x240",
+      "item_code": "primeavenue:873721",
+      "price_label": "1,430円（送料無料）"
+    },
+    {
+      "name": "クレム 1925（CREME 1925）サフィールノワール 靴クリーム ニュートラル",
+      "price": 3300,
+      "review_average": 4.65,
+      "review_count": 23,
+      "shop": "NEXT FOCUS",
+      "url": "https://hb.afl.rakuten.co.jp/ichiba/5b5798d6.b5e9f73b.5b5798d7.d9ff2398/?pc=https%3A%2F%2Fitem.rakuten.co.jp%2Ftsuruyaism%2F9000000004%2F&link_type=hybrid_url&ut=eyJwYWdlIjoiaXRlbSIsInR5cGUiOiJoeWJyaWRfdXJsIiwic2l6ZSI6IjI0MHgyNDAiLCJuYW0iOjEsIm5hbXAiOiJyaWdodCIsImNvbSI6MSwiY29tcCI6ImRvd24iLCJwcmljZSI6MSwiYm9yIjoxLCJjb2wiOjEsImJidG4iOjEsInByb2QiOjAsImFtcCI6ZmFsc2V9",
+      "image": "https://thumbnail.image.rakuten.co.jp/@0_mall/tsuruyaism/cabinet/wedeli_2/9000000004_1.jpg?_ex=240x240",
+      "item_code": "tsuruyaism:9000000004",
+      "price_label": "3,300円＋送料500円（3,980円以上で送料無料）"
+    }
+  ],
+  "note": "楽天APIが使えない間、2026-12-23 朝（日本時間）の販売ページの画面から手で入れた値"
+}
