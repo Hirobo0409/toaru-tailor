@@ -211,12 +211,46 @@ def shoe_cream() -> str:
     return svg(W, H, b, "靴クリームの塗り方の6つの手順")
 
 
+# ---------- 靴磨きブラシ：馬毛・豚毛・塗布用の違いと順番 ----------
+def brush_side(cx, top, w, hair_len, n, sw, bend, color=GOLD) -> str:
+    x0 = cx - w / 2
+    out = f'<rect x="{x0}" y="{top}" width="{w}" height="30" rx="10" fill="{color}" fill-opacity="0.4"/>'
+    for k in range(n):
+        xx = x0 + 6 + k * ((w - 12) / (n - 1))
+        out += f'<path d="M{xx:.1f},{top+30} q{bend/2:.1f},{hair_len/2:.0f} {bend:.1f},{hair_len}" stroke-width="{sw}"/>'
+    return out
+
+
+def shoe_brush() -> str:
+    W, H, pw = 760, 430, 240
+    kinds = [("馬毛", "やわらかく、しなる", "ほこり払い・仕上げのつや", 150, 26, 1, 12, 55),
+             ("豚毛", "かたく、コシがある", "クリームをすり込む", 150, 14, 2.6, 3, 40),
+             ("塗布用（小さな豚毛）", "毛先が短く、細い", "クリームを塗る・コバの際", 70, 8, 2.4, 2, 30)]
+    b = ""
+    for i, (name, feel, use, w, n, sw, bend, hl) in enumerate(kinds):
+        x = 10 + i * (pw + 10)
+        b += panel(x, 10, pw, 230, None, use, feel)
+        b += text(x + pw / 2, 46, name, 17, weight="bold")
+        b += brush_side(x + pw / 2, 70, w, hl, n, sw, bend)
+    # 下の段：使う順番
+    b += panel(10, 250, W - 20, 170, None, "ふだんは馬毛だけ。クリームの日は、この順で使います", None)
+    steps = ["馬毛でほこり", "塗布用で塗る", "豚毛ですり込む", "布で拭き上げ"]
+    for j, s in enumerate(steps):
+        cx = 105 + j * 183
+        b += f'<circle cx="{cx}" cy="300" r="14" fill="{ACCENT}" stroke="none"/>' + text(cx, 305, str(j + 1), 14, "#fff")
+        b += text(cx, 345, s, 16)
+        if j < 3:
+            b += arrow(cx + 40, 300, cx + 143, 300)
+    return svg(W, H, b, "靴磨きの馬毛ブラシ・豚毛ブラシ・塗布用ブラシの違いと使う順番")
+
+
 FIGS = {
     "pocket-chief-tv-fold.svg": pocket_chief,
     "suit-hanger-width.svg": suit_hanger,
     "clothes-brush-order.svg": clothes_brush,
     "shoe-tree-shapes.svg": shoe_tree,
     "shoe-cream-steps.svg": shoe_cream,
+    "shoe-brush-kinds.svg": shoe_brush,
 }
 
 if __name__ == "__main__":
