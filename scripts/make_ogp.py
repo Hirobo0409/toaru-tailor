@@ -57,6 +57,14 @@ CARDS = [
         "footer": "メンズの服・靴・手入れ用品の選び方",
         "title_size": 40,
     },
+    {
+        "name": "wooden-hanger.png",
+        "kicker": "服の手入れ",
+        "title_lines": ["テーラーが教える、", "スーツ用木製ハンガーの", "選び方"],
+        "subtitle": "とあるテーラーの独り言",
+        "footer": "メンズの服・靴・手入れ用品の選び方",
+        "title_size": 40,
+    },
 ]
 
 
