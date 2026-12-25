@@ -47,7 +47,7 @@ def parse_front_matter(text: str) -> tuple[dict, str]:
 def render_markdown(text: str, base_path: str) -> str:
     out = markdown.markdown(text, extensions=["tables", "sane_lists"])
     # サイト内リンク（/ で始まるもの）に公開先のパスを付ける
-    out = re.sub(r'href="/(?!/)', f'href="{base_path}/', out)
+    out = re.sub(r'(href|src)="/(?!/)', lambda m: f'{m.group(1)}="{base_path}/', out)
     out = out.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     return out
 
@@ -72,7 +72,11 @@ def products_html(slug: str) -> str:
         img = it.get("image") or ""
         img_html = f'<img src="{html.escape(img)}" alt="" loading="lazy">' if img else ""
         name = html.escape(it["name"])
-        price = f'{int(it["price"]):,}円'
+        # 手で集めた商品は、何の値段かを書いた price_label を優先する（例：1本 748円）
+        if it.get("price_label"):
+            price = html.escape(it["price_label"])
+        else:
+            price = f'{int(it["price"]):,}円'
         if it.get("review_count"):
             review = f'{float(it["review_average"]):.2f}（{int(it["review_count"]):,}件）'
         else:
