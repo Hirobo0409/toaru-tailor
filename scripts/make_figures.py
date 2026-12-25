@@ -244,9 +244,28 @@ def shoe_brush() -> str:
     return svg(W, H, b, "靴磨きの馬毛ブラシ・豚毛ブラシ・塗布用ブラシの違いと使う順番")
 
 
+# ---------- 木製スーツハンガー：肩先の厚み ----------
+def wooden_hanger() -> str:
+    W, H, pw = 760, 250, 370
+    b = panel(10, 10, pw, H - 20, None, "薄いハンガー", "肩先が落ち、丸みがつぶれる")
+    cx, top = 195, 78
+    b += jacket(cx, top, 12)
+    b += (f'<path d="M{cx},{top-26} C{cx},{top-36} {cx+12},{top-36} {cx+12},{top-26}" stroke="{INK}"/>'
+          f'<line x1="{cx}" y1="{top-26}" x2="{cx}" y2="{top-2}"/>'
+          f'<path d="M{cx-62},{top+20} L{cx},{top} L{cx+62},{top+20}" stroke="{ACCENT}" stroke-width="3"/>')
+    b += f'<circle cx="{cx+66}" cy="{top+38}" r="13" stroke="#b33" stroke-width="2"/>'
+    b += panel(390, 10, pw, H - 20, None, "厚みのある木製ハンガー", "肩先を面で支え、湿気も抜けやすい")
+    cx = 575
+    b += jacket(cx, top, 0) + hanger(cx, top, 58)
+    b += f'<path d="M{cx-18},{top+78} C{cx-8},{top+92} {cx+8},{top+92} {cx+18},{top+78}" stroke="{GOLD}" stroke-width="2"/>'
+    b += text(cx, top + 112, "内側に空間ができる", 12, MUTED)
+    return svg(W, H, b, "薄いハンガーと厚みのある木製ハンガーで、スーツの肩の支え方が違う")
+
+
 FIGS = {
     "pocket-chief-tv-fold.svg": pocket_chief,
     "suit-hanger-width.svg": suit_hanger,
+    "wooden-hanger-shoulder.svg": wooden_hanger,
     "clothes-brush-order.svg": clothes_brush,
     "shoe-tree-shapes.svg": shoe_tree,
     "shoe-cream-steps.svg": shoe_cream,
