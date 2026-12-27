@@ -294,6 +294,34 @@ def garment_bag() -> str:
     return svg(W, H, b, "ガーメントバッグへの入れ方と、持ち運び方の3つの型")
 
 
+def weave_grid(x, y, n, cell, up) -> str:
+    """織りの拡大図。up(r, c) が True のマスはたて糸が上（濃い色）。"""
+    out = ""
+    for r in range(n):
+        for c in range(n):
+            fill = ACCENT if up(r, c) else "#efe9dc"
+            out += (f'<rect x="{x+c*cell}" y="{y+r*cell}" width="{cell-2}" height="{cell-2}" rx="2" '
+                    f'fill="{fill}" stroke="none"/>')
+    return out
+
+
+def shirt_fabric() -> str:
+    W, H, pw = 760, 290, 240
+    n, cell = 10, 17
+    kinds = [
+        ("ブロード", "平らでつやがある・薄い", lambda r, c: (r + c) % 2 == 0),
+        ("オックスフォード", "粒が見える・厚くて丈夫", lambda r, c: ((c // 2) + r) % 2 == 0),
+        ("ツイル（綾織）", "斜めの線・しわが目立ちにくい", lambda r, c: (c - r) % 3 != 0),
+    ]
+    b = ""
+    for i, (cap, sub, up) in enumerate(kinds):
+        x = 10 + i * (pw + 10)
+        b += panel(x, 10, pw, H - 20, i + 1, cap, sub)
+        gx = x + (pw - n * cell) / 2
+        b += weave_grid(gx, 40, n, cell, up)
+    return svg(W, H, b, "ブロード、オックスフォード、ツイルの織り方の違い")
+
+
 FIGS = {
     "pocket-chief-tv-fold.svg": pocket_chief,
     "suit-hanger-width.svg": suit_hanger,
@@ -302,6 +330,7 @@ FIGS = {
     "shoe-cream-steps.svg": shoe_cream,
     "shoe-brush-kinds.svg": shoe_brush,
     "garment-bag-fold.svg": garment_bag,
+    "shirt-fabric-weave.svg": shirt_fabric,
 }
 
 if __name__ == "__main__":
