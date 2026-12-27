@@ -244,6 +244,56 @@ def shoe_brush() -> str:
     return svg(W, H, b, "靴磨きの馬毛ブラシ・豚毛ブラシ・塗布用ブラシの違いと使う順番")
 
 
+# ---------- ガーメントバッグ：たたむ位置と3つの型 ----------
+def bag_outline(x, y, w, h) -> str:
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#fff" stroke="{INK}"/>'
+
+
+def garment_bag() -> str:
+    W, H, pw = 760, 520, 240
+    b = ""
+    # 上の段：入れ方
+    b += panel(10, 10, pw, 250, 1, "ボタンを留めてハンガーへ", "肩幅の合うものに")
+    cx, top = 10 + pw / 2, 90
+    b += jacket(cx, top) + hanger(cx, top, 58)
+    b += f'<circle cx="{cx}" cy="{top+92}" r="3.5" fill="{INK}" stroke="none"/>'
+    b += panel(20 + pw, 10, pw, 250, 2, "パンツは折り目でバーへ", "すそをそろえて")
+    cx2 = 20 + pw + pw / 2
+    b += hanger(cx2, 80, 58) + f'<line x1="{cx2-50}" y1="125" x2="{cx2+50}" y2="125" stroke-width="3"/>'
+    b += (f'<path d="M{cx2-30},125 L{cx2-34},205 L{cx2-10},205 L{cx2-4},125 M{cx2+4},125 L{cx2+10},205 L{cx2+34},205 L{cx2+30},125" '
+          f'fill="{GOLD}" fill-opacity="0.3"/>')
+    b += f'<path d="M{cx2-30},105 L{cx2-30},125 M{cx2+30},105 L{cx2+30},125" stroke="{MUTED}"/>'
+    b += panel(30 + pw * 2, 10, pw, 250, 3, "折るのは上着の裾より下", "胸や肩では折らない")
+    x3 = 30 + pw * 2
+    cx3 = x3 + pw / 2
+    b += jacket(cx3, 70) + hanger(cx3, 70, 58)
+    b += dashed(x3 + 20, 202, x3 + pw - 20, 202)
+    b += f'<line x1="{x3+30}" y1="110" x2="{x3+pw-30}" y2="110" stroke="#b33" stroke-dasharray="3 4"/>'
+    b += f'<path d="M{x3+pw-40},100 l12,12 m0,-12 l-12,12" stroke="#b33"/>'
+    # 下の段：3つの型
+    kinds = [("手に持つ二つ折り", "通勤・日帰りの出張"),
+             ("スーツケースに通す", "泊まりの出張・空港"),
+             ("スーツケースの中へ", "荷物を1つにまとめたい")]
+    for i, (c, sub) in enumerate(kinds):
+        x = 10 + i * (pw + 10)
+        b += panel(x, 270, pw, 240, None, c, sub)
+        bx = x + pw / 2
+        if i == 0:
+            b += bag_outline(bx - 60, 320, 120, 95)
+            b += f'<path d="M{bx-22},320 C{bx-22},296 {bx+22},296 {bx+22},320" stroke-width="3"/>'
+            b += f'<line x1="{bx-60}" y1="367" x2="{bx+60}" y2="367" stroke="{LINE}"/>'
+        elif i == 1:
+            b += f'<rect x="{bx-45}" y="345" width="90" height="105" rx="8" fill="{GOLD}" fill-opacity="0.25"/>'
+            b += f'<path d="M{bx-15},345 L{bx-15},322 L{bx+15},322 L{bx+15},345" stroke-width="3"/>'
+            b += bag_outline(bx - 55, 312, 110, 80)
+            b += f'<rect x="{bx-25}" y="352" width="50" height="22" rx="3" fill="none" stroke="{ACCENT}" stroke-dasharray="4 3"/>'
+        else:
+            b += f'<rect x="{bx-70}" y="330" width="140" height="100" rx="10" fill="{GOLD}" fill-opacity="0.25"/>'
+            b += f'<line x1="{bx-70}" y1="380" x2="{bx+70}" y2="380" stroke="{MUTED}"/>'
+            b += f'<rect x="{bx-55}" y="340" width="110" height="34" rx="5" fill="#fff" stroke="{ACCENT}"/>'
+    return svg(W, H, b, "ガーメントバッグへの入れ方と、持ち運び方の3つの型")
+
+
 FIGS = {
     "pocket-chief-tv-fold.svg": pocket_chief,
     "suit-hanger-width.svg": suit_hanger,
@@ -251,6 +301,7 @@ FIGS = {
     "shoe-tree-shapes.svg": shoe_tree,
     "shoe-cream-steps.svg": shoe_cream,
     "shoe-brush-kinds.svg": shoe_brush,
+    "garment-bag-fold.svg": garment_bag,
 }
 
 if __name__ == "__main__":
