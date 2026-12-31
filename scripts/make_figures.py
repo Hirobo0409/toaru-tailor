@@ -322,6 +322,39 @@ def shirt_fabric() -> str:
     return svg(W, H, b, "ブロード、オックスフォード、ツイルの織り方の違い")
 
 
+def knot(cx, top, w_top, w_bot, h, collar) -> str:
+    """結び目と衿。w_top は結び目の上の幅、collar は衿の開き（外へ広がる量）。"""
+    out = (f'<path d="M{cx-14},{top-10} L{cx-14-collar},{top+38} L{cx-6},{top+48} Z" fill="#fff"/>'
+           f'<path d="M{cx+14},{top-10} L{cx+14+collar},{top+38} L{cx+6},{top+48} Z" fill="#fff"/>')
+    out += (f'<path d="M{cx-w_top/2},{top} L{cx+w_top/2},{top} L{cx+w_bot/2},{top+h} L{cx-w_bot/2},{top+h} Z" '
+            f'fill="{ACCENT}"/>')
+    out += (f'<path d="M{cx-w_bot/2},{top+h} L{cx-26},{top+h+110} L{cx},{top+h+128} L{cx+26},{top+h+110} L{cx+w_bot/2},{top+h} Z" '
+            f'fill="{ACCENT}" fill-opacity="0.85"/>')
+    out += f'<path d="M{cx},{top+h+6} L{cx},{top+h+30}" stroke="{PAPER}" stroke-width="2.5"/>'
+    return out
+
+
+def necktie() -> str:
+    W, H, pw = 760, 330, 177
+    kinds = [
+        ("プレーンノット", "小さく縦長・どの衿にも", 24, 12, 38, 8),
+        ("セミウィンザー", "中くらい・ワイドカラーに", 40, 15, 32, 20),
+        ("ウィンザー", "大きな三角・広い衿に", 58, 18, 30, 32),
+    ]
+    b = ""
+    for i, (cap, sub, wt, wb, h, col) in enumerate(kinds):
+        x = 10 + i * (pw + 10)
+        b += panel(x, 10, pw, H - 20, i + 1, cap, sub)
+        b += knot(x + pw / 2, 70, wt, wb, h, col)
+    x = 10 + 3 * (pw + 10)
+    b += panel(x, 10, pw, H - 20, 4, "長さはベルトまで", "先がバックルにかかる")
+    cx = x + pw / 2
+    b += f'<path d="M{cx-12},60 L{cx+12},60 L{cx+30},200 L{cx},222 L{cx-30},200 Z" fill="{ACCENT}" fill-opacity="0.85"/>'
+    b += f'<rect x="{cx-60}" y="208" width="120" height="16" rx="3" fill="{GOLD}" fill-opacity="0.5"/>'
+    b += f'<rect x="{cx-12}" y="205" width="24" height="22" rx="3" fill="#fff" stroke="{INK}"/>'
+    return svg(W, H, b, "ネクタイの結び方3つの大きさの違いと、ちょうどよい長さ")
+
+
 FIGS = {
     "pocket-chief-tv-fold.svg": pocket_chief,
     "suit-hanger-width.svg": suit_hanger,
@@ -331,6 +364,7 @@ FIGS = {
     "shoe-brush-kinds.svg": shoe_brush,
     "garment-bag-fold.svg": garment_bag,
     "shirt-fabric-weave.svg": shirt_fabric,
+    "necktie-knots.svg": necktie,
 }
 
 if __name__ == "__main__":
